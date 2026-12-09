@@ -75,18 +75,116 @@
       countEls.forEach((el) => countObserver.observe(el));
     }
 
-    // Subtle GPU-accelerated scroll depth on Hero statue
-    const heroStatue = document.querySelector(".hero-artwork-wrap img");
-    if (heroStatue) {
+    // Ambient floating Roman-temple golden dust motes / subtle embers (60fps lightweight canvas)
+    const emberCanvas = document.getElementById("ember-canvas");
+    if (emberCanvas && emberCanvas.getContext) {
+      const ctx = emberCanvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let particles = [];
+      let rafId = null;
+
+      const palette = [
+        [255, 244, 204], // champagne highlight
+        [238, 216, 141], // forged gold
+        [201, 154, 67]   // antique bronze
+      ];
+
+      function makeParticle(randomY) {
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const radius = 0.8 + Math.random() * 2.1;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 12 + Math.random() * 60,
+          r: radius,
+          vy: -(0.18 + Math.random() * 0.42),
+          vx: (Math.random() - 0.5) * 0.2,
+          swayAmp: 0.2 + Math.random() * 0.55,
+          swaySpeed: 0.004 + Math.random() * 0.008,
+          phase: Math.random() * Math.PI * 2,
+          baseAlpha: 0.22 + Math.random() * 0.46,
+          pulseSpeed: 0.012 + Math.random() * 0.02,
+          color: color
+        };
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        emberCanvas.width = Math.floor(width * dpr);
+        emberCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = width < 640 ? 28 : 44;
+        if (particles.length !== targetCount) {
+          particles = Array.from({ length: targetCount }, () => makeParticle(true));
+        }
+      }
+
+      let frame = 0;
+      function drawEmbers() {
+        frame += 1;
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(frame * p.swaySpeed + p.phase) * p.swayAmp;
+
+          if (p.y < -16) {
+            particles[i] = makeParticle(false);
+            continue;
+          }
+          if (p.x < -12) p.x = width + 10;
+          if (p.x > width + 12) p.x = -10;
+
+          const twinkle = 0.65 + 0.35 * Math.sin(frame * p.pulseSpeed + p.phase);
+          const alpha = p.baseAlpha * twinkle;
+          const [r, g, b] = p.color;
+
+          // Soft warm halo
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.8);
+          grad.addColorStop(0, "rgba(" + r + "," + g + "," + b + "," + alpha.toFixed(3) + ")");
+          grad.addColorStop(0.45, "rgba(" + r + "," + g + "," + b + "," + (alpha * 0.38).toFixed(3) + ")");
+          grad.addColorStop(1, "rgba(" + r + "," + g + "," + b + ",0)");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        rafId = requestAnimationFrame(drawEmbers);
+      }
+
+      resizeCanvas();
+      drawEmbers();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !rafId) {
+          drawEmbers();
+        }
+      });
+    }
+
+    // Subtle GPU-accelerated scroll depth on Hero statue wrapper (composes cleanly with img breathe)
+    const heroArtwork = document.querySelector(".hero-artwork-wrap");
+    if (heroArtwork) {
       let ticking = false;
       const onScrollParallax = () => {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => {
           const y = window.scrollY || 0;
-          if (y < 760) {
-            heroStatue.style.transform =
-              "translate3d(0, " + (y * 0.1).toFixed(1) + "px, 0) scale(" + (1 + y * 0.00012).toFixed(4) + ")";
+          if (y > 4 && y < 780) {
+            heroArtwork.style.transform = "translate3d(0, " + (y * 0.08).toFixed(1) + "px, 0)";
+          } else if (y <= 4) {
+            heroArtwork.style.transform = "";
           }
           ticking = false;
         });

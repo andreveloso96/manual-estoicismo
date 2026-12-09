@@ -145,16 +145,27 @@ button {
   animation: goldSheen 6.5s ease-in-out infinite;
 }
 
+/* Ambient Drifting Golden Dust Motes / Temple Embers Canvas */
+.ambient-embers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0.82;
+}
+
 /* ==========================================================================
-   CINEMATIC HERO ENTRANCE & FAST SCROLL-REVEAL MOTION SYSTEM
+   CINEMATIC HERO ENTRANCE, LIVING STATUES & AMBIENT GOLDEN LIGHT
    ========================================================================== */
 @keyframes heroStatueReveal {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.96);
-    filter: brightness(0.65);
+    transform: translateY(34px) scale(0.93);
+    filter: brightness(0.35);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: brightness(1);
@@ -164,7 +175,7 @@ button {
 @keyframes heroLineRise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -172,64 +183,152 @@ button {
   }
 }
 
+/* Continuous subtle living motion for classical sculptures */
+@keyframes statueBreathe {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0px, 0);
+    filter: brightness(1) contrast(1);
+  }
+  50% {
+    transform: scale(1.032) translate3d(0, -4px, 0);
+    filter: brightness(1.09) contrast(1.03);
+  }
+}
+
+/* Living diagonal volumetric sunlight / torchlight sweep over statues */
+@keyframes templeLightSweep {
+  0%, 100% {
+    opacity: 0.24;
+    transform: translate3d(-12%, -4%, 0) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(14%, 4%, 0) rotate(-10deg);
+  }
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
 @keyframes subtleAmbientFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.018); }
 }
 
 .hero-brand-bar {
-  animation: heroLineRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroLineRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-artwork-wrap {
-  animation: heroStatueReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  animation: heroStatueReveal 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
   will-change: transform, opacity;
+}
+
+/* Living golden light glow & sweeping beam on Hero statue */
+.hero-artwork-wrap::before,
+.pain-bust-wrap::before,
+.titans-visual::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle at 58% 36%, rgba(250, 232, 171, 0.22) 0%, rgba(201, 154, 67, 0.08) 38%, transparent 66%);
+  mix-blend-mode: screen;
+  animation: auraPulse 7.5s ease-in-out infinite;
+}
+
+.hero-artwork-wrap::after,
+.titans-visual::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 65%;
+  height: 160%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 244, 204, 0.16) 50%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: templeLightSweep 9.5s ease-in-out infinite;
+}
+
+.hero-artwork-wrap img {
+  animation: statueBreathe 12s ease-in-out 1.3s infinite;
+  will-change: transform, filter;
+}
+
+.pain-bust-wrap {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.pain-bust-wrap.is-revealed img,
+.titans-visual.is-revealed img {
+  animation: statueBreathe 13.5s ease-in-out 0.6s infinite;
+  will-change: transform, filter;
+}
+
+.titans-visual {
+  position: relative;
+}
+
+.offer-bundle-wrap.is-revealed img {
+  animation: subtleAmbientFloat 7.5s ease-in-out 0.5s infinite;
 }
 
 .hero-h1 span {
   opacity: 0;
-  animation: heroLineRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: heroLineRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.hero-h1 span:nth-child(1) { animation-delay: 0.12s; }
-.hero-h1 span:nth-child(2) { animation-delay: 0.22s; }
-.hero-h1 span:nth-child(3) { animation-delay: 0.32s; }
+.hero-h1 span:nth-child(1) { animation-delay: 0.22s; }
+.hero-h1 span:nth-child(2) { animation-delay: 0.38s; }
+.hero-h1 span:nth-child(3) { animation-delay: 0.54s; }
 
 .hero-lead {
   opacity: 0;
-  animation: heroLineRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
 }
 
 .hero-cta-wrap {
   opacity: 0;
-  animation: heroLineRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
 }
 
-/* Scroll-Triggered Reveals (Only hides when JS is active; fast, snappy, zero lag) */
+/* Scroll-Triggered Reveals (Ceremonial statues + snappy cards) */
 .js-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(26px);
   transition:
-    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.56s ease;
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
   transition-delay: var(--reveal-delay, 0ms);
   will-change: transform, opacity;
 }
 
 .js-motion [data-reveal="statue"] {
   opacity: 0;
-  transform: translateY(34px) scale(0.94);
-  filter: brightness(0.55);
+  transform: translateY(42px) scale(0.92);
+  filter: brightness(0.35);
   transition:
-    opacity 0.68s cubic-bezier(0.19, 1, 0.22, 1),
-    transform 0.72s cubic-bezier(0.19, 1, 0.22, 1),
-    filter 0.75s ease;
+    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.2s ease;
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js-motion [data-reveal="scale"] {
   opacity: 0;
-  transform: translateY(22px) scale(0.95);
+  transform: translateY(24px) scale(0.94);
 }
 
 .js-motion [data-reveal].is-revealed {
@@ -239,15 +338,25 @@ button {
 }
 
 .guarantee-seal-img.is-revealed {
-  animation: subtleAmbientFloat 5s ease-in-out 0.8s infinite;
+  animation: subtleAmbientFloat 5.5s ease-in-out 0.8s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ambient-embers { display: none !important; }
   .gold-metal,
   .btn-gold::after,
   .orbit-frame,
   .hero-brand-bar,
   .hero-artwork-wrap,
+  .hero-artwork-wrap::before,
+  .hero-artwork-wrap::after,
+  .hero-artwork-wrap img,
+  .pain-bust-wrap::before,
+  .pain-bust-wrap.is-revealed img,
+  .titans-visual::before,
+  .titans-visual::after,
+  .titans-visual.is-revealed img,
+  .offer-bundle-wrap.is-revealed img,
   .hero-h1 span,
   .hero-lead,
   .hero-cta-wrap,
