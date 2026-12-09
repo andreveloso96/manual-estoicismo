@@ -125,24 +125,33 @@ button {
   padding: 0 18px;
 }
 
-/* Metallic Forged Gold Typography + Subtle Animated Light Sweep */
-@keyframes goldSheen {
-  0%, 72% { background-position: 0% 50%, -180% 0%; }
-  100% { background-position: 0% 50%, 220% 0%; }
-}
-
+/* Metallic Forged Gold Typography — 100% iOS Safari & Mobile WebKit Safe */
 .gold-metal {
-  background-image:
-    linear-gradient(108deg, transparent 42%, rgba(255, 252, 236, 0.92) 50%, transparent 58%),
-    var(--gold-metal);
-  background-size: 240% 100%, 100% 100%;
-  background-position: -180% 0%, 0% 50%;
-  background-repeat: no-repeat;
+  color: #f3d98f;
+  background: var(--gold-metal);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(238, 216, 141, 0.22));
-  animation: goldSheen 6.5s ease-in-out infinite;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(238, 216, 141, 0.22));
+}
+
+/* On Hero H1, apply metallic gold directly on each animated span so iOS Safari never drops text */
+.hero-h1.gold-metal {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+}
+
+.hero-h1.gold-metal span {
+  display: block;
+  color: #f3d98f;
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(238, 216, 141, 0.24));
 }
 
 /* Ambient Drifting Golden Dust Motes / Temple Embers Canvas */
@@ -286,21 +295,18 @@ button {
 }
 
 .hero-h1 span {
-  opacity: 0;
-  animation: heroLineRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: heroLineRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.hero-h1 span:nth-child(1) { animation-delay: 0.22s; }
-.hero-h1 span:nth-child(2) { animation-delay: 0.38s; }
-.hero-h1 span:nth-child(3) { animation-delay: 0.54s; }
+.hero-h1 span:nth-child(1) { animation-delay: 0.18s; }
+.hero-h1 span:nth-child(2) { animation-delay: 0.32s; }
+.hero-h1 span:nth-child(3) { animation-delay: 0.46s; }
 
 .hero-lead {
-  opacity: 0;
-  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
 }
 
 .hero-cta-wrap {
-  opacity: 0;
-  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
 }
 
 /* Scroll-Triggered Reveals (Ceremonial statues + snappy cards) */
