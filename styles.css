@@ -171,24 +171,35 @@ button {
 @keyframes heroStatueReveal {
   0% {
     opacity: 0;
-    transform: translateY(34px) scale(0.93);
-    filter: brightness(0.35);
+    transform: scale(0.94);
+    filter: brightness(0.32);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
     filter: brightness(1);
   }
 }
 
-@keyframes heroLineRise {
-  from {
+@keyframes cinematicZoomFade {
+  0% {
     opacity: 0;
-    transform: translateY(22px);
+    transform: scale(0.95) translateY(10px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gentleFadeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.975) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -233,11 +244,11 @@ button {
 }
 
 .hero-brand-bar {
-  animation: heroLineRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gentleFadeZoom 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
 
 .hero-artwork-wrap {
-  animation: heroStatueReveal 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  animation: heroStatueReveal 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
   will-change: transform, opacity;
 }
 
@@ -294,47 +305,45 @@ button {
   animation: subtleAmbientFloat 7.5s ease-in-out 0.5s infinite;
 }
 
+/* Unified calm cinematic fade-in + subtle zoom for Hero headline, then subtitle, then CTA */
 .hero-h1 span {
-  animation: heroLineRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cinematicZoomFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
-.hero-h1 span:nth-child(1) { animation-delay: 0.18s; }
-.hero-h1 span:nth-child(2) { animation-delay: 0.32s; }
-.hero-h1 span:nth-child(3) { animation-delay: 0.46s; }
 
 .hero-lead {
-  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+  animation: gentleFadeZoom 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
 }
 
 .hero-cta-wrap {
-  animation: heroLineRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+  animation: gentleFadeZoom 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.45s both;
 }
 
-/* Scroll-Triggered Reveals (Ceremonial statues + snappy cards) */
+/* Scroll-Triggered Reveals (Calm, dignified fade + subtle zoom) */
 .js-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(26px);
+  transform: translateY(16px) scale(0.975);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.7s ease;
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease;
   transition-delay: var(--reveal-delay, 0ms);
   will-change: transform, opacity;
 }
 
 .js-motion [data-reveal="statue"] {
   opacity: 0;
-  transform: translateY(42px) scale(0.92);
+  transform: translateY(24px) scale(0.94);
   filter: brightness(0.35);
   transition:
-    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.2s ease;
+    opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.3s ease;
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js-motion [data-reveal="scale"] {
   opacity: 0;
-  transform: translateY(24px) scale(0.94);
+  transform: translateY(16px) scale(0.96);
 }
 
 .js-motion [data-reveal].is-revealed {
