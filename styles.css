@@ -125,13 +125,143 @@ button {
   padding: 0 18px;
 }
 
-/* Metallic Forged Gold Typography */
+/* Metallic Forged Gold Typography + Subtle Animated Light Sweep */
+@keyframes goldSheen {
+  0%, 72% { background-position: 0% 50%, -180% 0%; }
+  100% { background-position: 0% 50%, 220% 0%; }
+}
+
 .gold-metal {
-  background: var(--gold-metal);
+  background-image:
+    linear-gradient(108deg, transparent 42%, rgba(255, 252, 236, 0.92) 50%, transparent 58%),
+    var(--gold-metal);
+  background-size: 240% 100%, 100% 100%;
+  background-position: -180% 0%, 0% 50%;
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 14px rgba(238, 216, 141, 0.22));
+  animation: goldSheen 6.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   CINEMATIC HERO ENTRANCE & FAST SCROLL-REVEAL MOTION SYSTEM
+   ========================================================================== */
+@keyframes heroStatueReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: brightness(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes heroLineRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleAmbientFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.hero-brand-bar {
+  animation: heroLineRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-artwork-wrap {
+  animation: heroStatueReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  will-change: transform, opacity;
+}
+
+.hero-h1 span {
+  opacity: 0;
+  animation: heroLineRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-h1 span:nth-child(1) { animation-delay: 0.12s; }
+.hero-h1 span:nth-child(2) { animation-delay: 0.22s; }
+.hero-h1 span:nth-child(3) { animation-delay: 0.32s; }
+
+.hero-lead {
+  opacity: 0;
+  animation: heroLineRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+.hero-cta-wrap {
+  opacity: 0;
+  animation: heroLineRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+
+/* Scroll-Triggered Reveals (Only hides when JS is active; fast, snappy, zero lag) */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.56s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.js-motion [data-reveal="statue"] {
+  opacity: 0;
+  transform: translateY(34px) scale(0.94);
+  filter: brightness(0.55);
+  transition:
+    opacity 0.68s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.72s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.75s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal="scale"] {
+  opacity: 0;
+  transform: translateY(22px) scale(0.95);
+}
+
+.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: brightness(1);
+}
+
+.guarantee-seal-img.is-revealed {
+  animation: subtleAmbientFloat 5s ease-in-out 0.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-metal,
+  .btn-gold::after,
+  .orbit-frame,
+  .hero-brand-bar,
+  .hero-artwork-wrap,
+  .hero-h1 span,
+  .hero-lead,
+  .hero-cta-wrap,
+  .guarantee-seal-img.is-revealed {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
 }
 
 .section-eyebrow {

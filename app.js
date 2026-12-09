@@ -4,6 +4,98 @@
   const cfg = window.SITE_CONFIG || {};
 
   /* ------------------------------------------------------------------------
+     0. Fast Cinematic Scroll-Reveal, Subtle Statue Parallax & Count-Up
+  ------------------------------------------------------------------------ */
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReduced) {
+    document.documentElement.classList.add("js-motion");
+
+    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+    if (revealEls.length && "IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // Safety fallback: reveal anything already above viewport on fast flick scrolls
+      const checkAboveFold = () => {
+        const vh = window.innerHeight || 800;
+        revealEls.forEach((el) => {
+          if (!el.classList.contains("is-revealed")) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.96) {
+              el.classList.add("is-revealed");
+              revealObserver.unobserve(el);
+            }
+          }
+        });
+      };
+      window.addEventListener("scroll", checkAboveFold, { passive: true });
+      setTimeout(checkAboveFold, 120);
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-revealed"));
+    }
+
+    // Crisp fast count-up for real audience metrics (238 mil, 169 mil, 75 mil)
+    const countEls = Array.from(document.querySelectorAll("[data-count-to]"));
+    if (countEls.length && "IntersectionObserver" in window) {
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            countObserver.unobserve(el);
+            const target = parseInt(el.getAttribute("data-count-to") || "0", 10);
+            const suffix = el.getAttribute("data-count-suffix") || "";
+            const duration = 680;
+            const start = performance.now();
+            const tick = (now) => {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = Math.max(1, Math.round(target * eased)) + suffix;
+              if (t < 1) requestAnimationFrame(tick);
+              else el.textContent = target + suffix;
+            };
+            requestAnimationFrame(tick);
+          });
+        },
+        { threshold: 0.25 }
+      );
+      countEls.forEach((el) => countObserver.observe(el));
+    }
+
+    // Subtle GPU-accelerated scroll depth on Hero statue
+    const heroStatue = document.querySelector(".hero-artwork-wrap img");
+    if (heroStatue) {
+      let ticking = false;
+      const onScrollParallax = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY || 0;
+          if (y < 760) {
+            heroStatue.style.transform =
+              "translate3d(0, " + (y * 0.1).toFixed(1) + "px, 0) scale(" + (1 + y * 0.00012).toFixed(4) + ")";
+          }
+          ticking = false;
+        });
+      };
+      window.addEventListener("scroll", onScrollParallax, { passive: true });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      1. Reading Progress Bar (Top 2px Forged Gold Line)
   ------------------------------------------------------------------------ */
   const progressBar = document.getElementById("reading-progress");
